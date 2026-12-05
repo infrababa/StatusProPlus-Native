@@ -22,11 +22,19 @@ final class SystemMonitor: ObservableObject {
     @Published private(set) var swapUsedBytes: UInt64 = 0
     @Published private(set) var swapTotalBytes: UInt64 = 0
     @Published private(set) var gpuPercent: Double? = nil
+    @Published private(set) var diskVolumeName: String = "Macintosh HD"
+    @Published private(set) var diskTotalBytes: UInt64 = 0
+    @Published private(set) var diskUsedBytes: UInt64 = 0
     @Published private(set) var history: [SystemSample] = []
 
     var ramPercent: Double {
         guard ramTotalBytes > 0 else { return 0 }
         return (Double(ramUsedBytes) / Double(ramTotalBytes)) * 100.0
+    }
+
+    var diskPercent: Double {
+        guard diskTotalBytes > 0 else { return 0 }
+        return (Double(diskUsedBytes) / Double(diskTotalBytes)) * 100.0
     }
 
     private var prevCpuTicks: [[UInt32]]?
@@ -99,6 +107,13 @@ final class SystemMonitor: ObservableObject {
 
         // 3. GPU
         gpuPercent = Self.readGPUUtilization()
+
+        // 4. Storage
+        if let disk = Self.readDiskCapacity() {
+            diskVolumeName = disk.name
+            diskTotalBytes = disk.total
+            diskUsedBytes = disk.used
+        }
 
         history.append(SystemSample(
             timestamp: now,
@@ -200,5 +215,25 @@ final class SystemMonitor: ObservableObject {
             }
         }
         return maxUtil
+    }
+
+    nonisolated private static func readDiskCapacity() -> (name: String, total: UInt64, used: UInt64)? {
+        let root = URL(fileURLWithPath: "/")
+        let keys: Set<URLResourceKey> = [
+            .volumeNameKey,
+            .volumeTotalCapacityKey,
+            .volumeAvailableCapacityForImportantUsageKey
+        ]
+        guard let values = try? root.resourceValues(forKeys: keys),
+              let totalInt = values.volumeTotalCapacity,
+              totalInt > 0 else {
+            return nil
+        }
+        let total = UInt64(totalInt)
+        let availInt64 = max(0, values.volumeAvailableCapacityForImportantUsage ?? 0)
+        let avail = UInt64(availInt64)
+        let used = total >= avail ? (total - avail) : 0
+        let name = values.volumeName ?? "Macintosh HD"
+        return (name, total, used)
     }
 }

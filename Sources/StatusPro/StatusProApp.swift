@@ -87,6 +87,7 @@ enum StatusProLauncher {
         // Initial baseline samples
         network.sampleOnceSync()
         system.sampleOnceSync()
+        processes.pollOnceSyncForSelfTest()
         appTraffic.pollOnceSyncForSelfTest()
 
         Thread.sleep(forTimeInterval: 2.0)
@@ -105,10 +106,21 @@ enum StatusProLauncher {
         print(String(format: "CPU:       %.1f%% (%d cores)", system.cpuTotal, system.cpuPerCore.count))
         print("RAM:       \(Format.bytes(system.ramUsedBytes)) / \(Format.bytes(system.ramTotalBytes)) (\(Format.percent(system.ramPercent)))")
         print("GPU:       \(Format.percent(system.gpuPercent))")
+        print("Storage:   \(Format.bytes(system.diskUsedBytes)) / \(Format.bytes(system.diskTotalBytes)) (\(Format.percent(system.diskPercent))) — \(system.diskVolumeName)")
 
         print("Top 5 Processes by CPU:")
         for proc in processes.topByCPU.prefix(5) {
             print(String(format: "  - %-28s %6.1f%%  %@", (proc.name as NSString).utf8String ?? "", proc.cpuPercent, Format.bytes(proc.memoryBytes)))
+        }
+
+        print("Top 3 Processes by GPU:")
+        for proc in processes.topByGPU.prefix(3) {
+            print(String(format: "  - %-28s %6.1f%%", (proc.name as NSString).utf8String ?? "", proc.gpuPercent))
+        }
+
+        print("Top 3 Processes by Disk Activity:")
+        for proc in processes.topByDisk.prefix(3) {
+            print("  - \(proc.name): R \(Format.compactRate(proc.diskReadPerSec)) · W \(Format.compactRate(proc.diskWritePerSec))")
         }
 
         print("Top 5 Apps by nettop bytes (cumulative snapshot):")
@@ -168,6 +180,7 @@ struct StatusProApp: App {
                 network: coordinator.network,
                 identity: coordinator.identity,
                 system: coordinator.system,
+                processes: coordinator.processes,
                 appTraffic: coordinator.appTraffic,
                 store: coordinator.store,
                 openDashboard: {

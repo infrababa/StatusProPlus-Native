@@ -33,6 +33,14 @@ struct SystemTab: View {
                         color: .teal,
                         icon: "display"
                     )
+                    MetricCard(
+                        title: "Storage",
+                        primary: "\(Format.bytes(system.diskUsedBytes)) / \(Format.bytes(system.diskTotalBytes))",
+                        secondary: "\(Format.percent(system.diskPercent)) used",
+                        tertiary: system.diskVolumeName,
+                        color: .blue,
+                        icon: "internaldrive"
+                    )
                 }
 
                 // CPU / RAM / GPU history chart
