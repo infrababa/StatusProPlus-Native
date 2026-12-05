@@ -3,14 +3,14 @@
 <p align="center">A lightweight native macOS menu-bar and dashboard monitor built with SwiftUI and Swift Charts.</p>
 
 <p align="center">
-  <a href="https://github.com/infrababa/StatusPro/releases/latest"><img src="https://img.shields.io/github/v/release/infrababa/StatusPro?style=flat-square" alt="Latest Release"></a>
-  <a href="https://github.com/infrababa/StatusPro/releases"><img src="https://img.shields.io/github/downloads/infrababa/StatusPro/total?style=flat-square" alt="Downloads"></a>
+  <a href="https://github.com/infrababa/StatusProPlus/releases/latest"><img src="https://img.shields.io/github/v/release/infrababa/StatusProPlus?style=flat-square" alt="Latest Release"></a>
+  <a href="https://github.com/infrababa/StatusProPlus/releases"><img src="https://img.shields.io/github/downloads/infrababa/StatusProPlus/total?style=flat-square" alt="Downloads"></a>
   <img src="https://img.shields.io/badge/platform-macOS%2014%2B-lightgrey?style=flat-square&logo=apple" alt="Platform">
   <img src="https://img.shields.io/badge/Apple%20Silicon-arm64-black?style=flat-square" alt="Apple Silicon">
   <img src="https://img.shields.io/badge/Swift-5.10%2B-F05138?style=flat-square&logo=swift&logoColor=white" alt="Swift">
   <img src="https://img.shields.io/badge/UI-SwiftUI-0D96F6?style=flat-square" alt="SwiftUI">
-  <a href="https://github.com/infrababa/StatusPro/commits/main"><img src="https://img.shields.io/github/last-commit/infrababa/StatusPro?style=flat-square" alt="Last Commit"></a>
-  <a href="https://github.com/infrababa/StatusPro/stargazers"><img src="https://img.shields.io/github/stars/infrababa/StatusPro?style=social" alt="Stars"></a>
+  <a href="https://github.com/infrababa/StatusProPlus/commits/main"><img src="https://img.shields.io/github/last-commit/infrababa/StatusProPlus?style=flat-square" alt="Last Commit"></a>
+  <a href="https://github.com/infrababa/StatusProPlus/stargazers"><img src="https://img.shields.io/github/stars/infrababa/StatusProPlus?style=social" alt="Stars"></a>
 </p>
 
 ## ✨ Features
@@ -26,7 +26,7 @@
 
 ## ⬇️ Download
 
-Grab the latest `StatusPro-<version>-macOS-arm64.zip` from [GitHub Releases](https://github.com/infrababa/StatusPro/releases/latest).
+Grab the latest `StatusPro-<version>-macOS-arm64.zip` from [GitHub Releases](https://github.com/infrababa/StatusProPlus/releases/latest).
 
 ### Install
 
