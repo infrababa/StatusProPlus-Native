@@ -1,19 +1,47 @@
-# StatusPro+
+<h1 align="center">StatusPro+</h1>
 
-A lightweight native macOS menu-bar and dashboard monitor built with SwiftUI and Swift Charts.
+<p align="center">A lightweight native macOS menu-bar and dashboard monitor built with SwiftUI and Swift Charts.</p>
 
-## Features
+<p align="center">
+  <a href="https://github.com/infrababa/StatusPro/releases/latest"><img src="https://img.shields.io/github/v/release/infrababa/StatusPro?style=flat-square" alt="Latest Release"></a>
+  <a href="https://github.com/infrababa/StatusPro/releases"><img src="https://img.shields.io/github/downloads/infrababa/StatusPro/total?style=flat-square" alt="Downloads"></a>
+  <img src="https://img.shields.io/badge/platform-macOS%2014%2B-lightgrey?style=flat-square&logo=apple" alt="Platform">
+  <img src="https://img.shields.io/badge/Apple%20Silicon-arm64-black?style=flat-square" alt="Apple Silicon">
+  <img src="https://img.shields.io/badge/Swift-5.10%2B-F05138?style=flat-square&logo=swift&logoColor=white" alt="Swift">
+  <img src="https://img.shields.io/badge/UI-SwiftUI-0D96F6?style=flat-square" alt="SwiftUI">
+  <a href="https://github.com/infrababa/StatusPro/commits/main"><img src="https://img.shields.io/github/last-commit/infrababa/StatusPro?style=flat-square" alt="Last Commit"></a>
+  <a href="https://github.com/infrababa/StatusPro/stargazers"><img src="https://img.shields.io/github/stars/infrababa/StatusPro?style=social" alt="Stars"></a>
+</p>
 
-- **Menu Bar Live Rates**: Compact download/upload speed indicator (`↓ / ↑`) with monospaced digits.
-- **Menu Bar Popover**: Live download/upload speeds, packets/s in and out, CPU/RAM/GPU gauges, today's total data consumed, current network name, and top 3 apps by live data usage.
-- **Dashboard Window**:
-  - **Network**: Live 2-minute throughput line chart, packet rates and session counts, and a per-interface breakdown.
-  - **History**: Data usage totals and time-series bar charts across `1h`, `24h`, `7d`, `30d`, and `All`, plus a per-network usage table.
-  - **Apps**: Ranked per-app breakdown by **Data** (Live or historical `24h` / `7d` / `30d`), **CPU**, and **Memory**.
-  - **System**: Live CPU, RAM, and GPU charts, per-core CPU bars, and memory breakdown (active, wired, compressed, swap).
-- **Self-Test CLI**: Run `.build/release/StatusPro --selftest` to print a single diagnostic snapshot of all monitors and exit.
+## ✨ Features
 
-## Build & Run
+- 📶 **Menu Bar Live Rates**: Compact download/upload speed indicator (`↓ / ↑`) with colored arrows, bold monospaced digits, and live 1-second updates.
+- 🧮 **Menu Bar Popover**: Live download/upload speeds, packets/s in and out, CPU/RAM/GPU gauges, today's total data consumed, current network name, and top 3 apps by live data usage.
+- 🖥️ **Dashboard Window**:
+  - 🌐 **Network**: Live 2-minute throughput line chart, packet rates and session counts, and a per-interface breakdown.
+  - 📊 **History**: Data usage totals and time-series bar charts across `1h`, `24h`, `7d`, `30d`, and `All`, plus a per-network usage table.
+  - 🗂️ **Apps**: Ranked per-app breakdown by **Data** (Live or historical `24h` / `7d` / `30d`), **CPU**, and **Memory**.
+  - 🧠 **System**: Live CPU, RAM, and GPU charts, per-core CPU bars, and memory breakdown (active, wired, compressed, swap).
+- 🧪 **Self-Test CLI**: Run `.build/release/StatusPro --selftest` to print a single diagnostic snapshot of all monitors and exit.
+
+## ⬇️ Download
+
+Grab the latest `StatusPro-<version>-macOS-arm64.zip` from [GitHub Releases](https://github.com/infrababa/StatusPro/releases/latest).
+
+### Install
+
+1. Unzip `StatusPro-<version>-macOS-arm64.zip`.
+2. Move `StatusPro+.app` to `/Applications`.
+3. Because the app is ad-hoc signed and not notarized, macOS Gatekeeper will block it on first launch. You can open it either by:
+   - Right-clicking `StatusPro+.app` → **Open** → **Open**, or
+   - Clearing the quarantine attribute in Terminal:
+     ```bash
+     xattr -dr com.apple.quarantine "/Applications/StatusPro+.app"
+     ```
+
+**Requirements:** macOS 14+ on Apple Silicon (`arm64`).
+
+## 🛠️ Build & Run
 
 ```bash
 # Build release binary
@@ -22,11 +50,14 @@ swift build -c release
 # Assemble & ad-hoc sign build/StatusPro+.app
 ./scripts/build_app.sh
 
+# Package release zip + sha256 checksum
+./scripts/package_release.sh
+
 # Launch the app
 open "build/StatusPro+.app"
 ```
 
-## Notes & Permissions
+## 📝 Notes & Permissions
 
 - **Data Storage**: Historical network and per-app usage are persisted in SQLite at:
   `~/Library/Application Support/StatusPro/usage.sqlite`
